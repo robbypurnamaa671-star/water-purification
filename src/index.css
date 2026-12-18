@@ -1,0 +1,207 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-accent-strong: var(--c-accent-strong);
+  --color-aqua: var(--c-aqua);
+  --color-aqua-soft: var(--c-aqua-soft);
+  --color-good: var(--c-good);
+  --color-upcoming: var(--c-upcoming);
+  --color-warn: var(--c-warn);
+  --color-danger: var(--c-danger);
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+:root {
+  --c-bg: #f3f8fb;
+  --c-surface: #ffffff;
+  --c-surface-2: #e9f2f8;
+  --c-line: #d6e4ee;
+  --c-ink: #0c2233;
+  --c-muted: #557083;
+  --c-accent: #0b5394;
+  --c-accent-strong: #083e70;
+  --c-accent-ink: #ffffff;
+  --c-accent-soft: #dbeafe;
+  --c-aqua: #0e9488;
+  --c-aqua-soft: #ccf3ee;
+  --c-good: #0f8a5f;
+  --c-upcoming: #2563eb;
+  --c-warn: #b45309;
+  --c-danger: #dc2626;
+  --chart-line: #0b5394;
+  --chart-prev: #8aa1b1;
+  --chart-band: #14b8a6;
+  --chart-band-op: 0.12;
+  --chart-grid: #e3edf3;
+  --shadow-card: 0 1px 2px rgb(12 34 51 / 0.05), 0 2px 8px rgb(12 34 51 / 0.04);
+  --sat: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --sab: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --sal: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+  --sar: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+
+.dark {
+  --c-bg: #07131c;
+  --c-surface: #0e1f2b;
+  --c-surface-2: #142a39;
+  --c-line: #1f3a4d;
+  --c-ink: #e4eef4;
+  --c-muted: #8fa9ba;
+  --c-accent: #60a5fa;
+  --c-accent-strong: #93c5fd;
+  --c-accent-ink: #04192b;
+  --c-accent-soft: #12304d;
+  --c-aqua: #2dd4bf;
+  --c-aqua-soft: #0f3b39;
+  --c-good: #34d399;
+  --c-upcoming: #60a5fa;
+  --c-warn: #fbbf24;
+  --c-danger: #f87171;
+  --chart-line: #60a5fa;
+  --chart-prev: #6b8597;
+  --chart-band: #2dd4bf;
+  --chart-band-op: 0.07;
+  --chart-grid: #1c3445;
+  --shadow-card: none;
+  color-scheme: dark;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input,
+textarea,
+select {
+  user-select: text;
+  -webkit-user-select: text;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  cursor: pointer;
+}
+
+.pt-safe {
+  padding-top: var(--sat);
+}
+.pb-safe {
+  padding-bottom: var(--sab);
+}
+.px-safe {
+  padding-left: var(--sal);
+  padding-right: var(--sar);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anim-sheet {
+  animation: sheet-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.anim-fade {
+  animation: fade-in 0.16s ease-out;
+}
+.anim-pop {
+  animation: pop-in 0.18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-sheet,
+  .anim-fade,
+  .anim-pop {
+    animation: none;
+  }
+  .bar-fill {
+    transition: none;
+  }
+}
+
+.bar-fill {
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.card-shadow {
+  box-shadow: var(--shadow-card);
+}
+.hero {
+  background: linear-gradient(140deg, #083e70 0%, #0b5394 50%, #0e9488 100%);
+}
+.dark .hero {
+  background: linear-gradient(140deg, #072a4a 0%, #0a3d6b 50%, #0b5f58 100%);
+}
+input[type='date'],
+input[type='datetime-local'] {
+  min-height: 44px;
+}
+.prose-water p {
+  margin: 0 0 0.75rem;
+  line-height: 1.6;
+}
+.prose-water ul {
+  margin: 0 0 0.75rem;
+  padding-left: 1.15rem;
+  list-style: disc;
+}
+.prose-water li {
+  margin: 0.25rem 0;
+  line-height: 1.5;
+}
